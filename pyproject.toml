@@ -1,0 +1,16 @@
+[project]
+name = "ai-code-reviewer"
+version = "0.1.0"
+description = "AI-powered code review agent using RAG and LLMs"
+requires-python = ">=3.10"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

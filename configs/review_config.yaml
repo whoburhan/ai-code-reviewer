@@ -1,0 +1,48 @@
+# Files matching these patterns are skipped entirely.
+# Generated code, lock files, and minified assets rarely need human review.
+ignore_patterns:
+  - "*.lock"
+  - "*.min.js"
+  - "*.min.css"
+  - "package-lock.json"
+  - "yarn.lock"
+  - "poetry.lock"
+  - "*.pb.go"
+  - "*_generated.*"
+  - "*.snap"
+  - "vendor/*"
+  - "node_modules/*"
+  - ".github/*"
+
+# Only post comments at or above this severity level
+min_severity: "warning"  # info | warning | error
+
+# Cap the number of inline comments per PR to avoid overwhelming the author.
+# The summary comment is always posted regardless of this limit.
+max_comments: 15
+
+# Files larger than this (in lines) get summarized rather than reviewed
+# line-by-line. Reviewing a 5000-line migration is noise.
+max_file_lines: 1000
+
+# LLM settings
+llm:
+  provider: "anthropic"  # anthropic | openai
+  model: "claude-sonnet-4-20250514"
+  max_tokens: 2048
+  temperature: 0.2  # Low temp for consistent, factual reviews
+
+# RAG settings
+rag:
+  chunk_size: 800       # tokens per chunk
+  chunk_overlap: 100    # overlap between adjacent chunks
+  top_k: 5              # number of relevant chunks to retrieve per hunk
+  embedding_model: "all-MiniLM-L6-v2"  # fast and good enough for code
+
+# Review categories the agent checks for
+review_categories:
+  - bugs           # Potential runtime errors, null refs, off-by-ones
+  - security       # SQL injection, XSS, hardcoded secrets, path traversal
+  - performance    # N+1 queries, unnecessary allocations, missing indexes
+  - readability    # Naming, complexity, dead code, missing docs
+  - testing        # Suggest test cases for untested paths
